@@ -134,6 +134,16 @@ section#how .head h2{margin-top:0 !important}
 #pkDlg #pkAdd:not(.dim){background:#DB6F8F !important;color:#fff !important;box-shadow:0 8px 18px -8px rgba(219,111,143,.7)}
 #pkDlg .pktile[aria-pressed="true"]{border-color:#55633A !important;box-shadow:0 0 0 1px #55633A inset}
 #pkDlg .pktile[aria-pressed="true"] .pkck{background:#55633A !important;border-color:#55633A !important;color:#fff !important;font-weight:800}
+</style><style id="order2Css">
+.onote{margin-top:4px}
+.onote summary{list-style:none;display:inline-block;cursor:pointer;color:#55633A;font-weight:800;border:1.5px dashed #E8A1B5;border-radius:999px;padding:6px 16px;font-size:.92rem}
+.onote summary::-webkit-details-marker{display:none}
+.onote[open] summary{margin-bottom:10px}
+.onote textarea{width:100%;min-height:80px;box-sizing:border-box}
+.osend{display:grid;gap:8px;margin-top:4px}
+.osend .btn{width:100%;justify-content:center;font-size:1.05rem;padding:14px}
+.opay2{margin:0;text-align:center;color:#6D6450;font-size:.86rem}
+.opay2 a{color:#55633A;font-weight:700}
 </style></head><body>
 <title>שימיניקה · מגשי אירוח וקייטרינג חלבי</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1250,9 +1260,9 @@ nav .drawer .wrap{padding-inline:22px 26px !important;max-width:none}
   <div class="ohead">
     <div class="divider">✦</div>
     <h2>סיכום הזמנה</h2>
-    <p>שלושה צעדים קצרים, וההזמנה יוצאת אלינו בוואטסאפ.</p>
+    <p>שני צעדים קצרים, וההזמנה יוצאת אלינו בוואטסאפ.</p>
     <div class="lead-tiles ohead-lt" role="group" aria-label="זמני הזמנה: עד 20 איש 3 ימים מראש, מעל 20 איש 5 ימים מראש"><div class="lt-head">כמה זמן מראש להזמין?</div><div class="lt-row"><div class="lt-tile" id="lt1"><div class="lt-who"><svg class="lt-ppl" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="currentColor"/><path d="M2.5 19c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z" fill="currentColor"/><circle cx="17" cy="9" r="2.6" fill="currentColor" opacity=".55"/><path d="M14.5 13.4c.8-.3 1.6-.4 2.5-.4 3 0 5 2 5 5h-5" fill="currentColor" opacity=".55"/></svg><span>עד 20 איש</span></div><div class="lt-arrow" aria-hidden="true">←</div><div class="lt-when"><svg class="lt-cal" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="34" rx="6" fill="#fff" stroke="currentColor" stroke-width="2.5"/><path d="M5 18h38" stroke="currentColor" stroke-width="2.5"/><rect x="5" y="9" width="38" height="9" rx="4" fill="currentColor"/><path d="M15 5v8M33 5v8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="24" y="37.5" text-anchor="middle" font-size="17" font-weight="800" fill="#2B2A26" font-family="Assistant,sans-serif">3</text></svg><span>ימים מראש</span></div></div><div class="lt-tile" id="lt2"><div class="lt-who"><svg class="lt-ppl" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="currentColor"/><path d="M2.5 19c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z" fill="currentColor"/><circle cx="17" cy="9" r="2.6" fill="currentColor" opacity=".55"/><path d="M14.5 13.4c.8-.3 1.6-.4 2.5-.4 3 0 5 2 5 5h-5" fill="currentColor" opacity=".55"/></svg><span>מעל 20 איש</span></div><div class="lt-arrow" aria-hidden="true">←</div><div class="lt-when"><svg class="lt-cal" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="34" rx="6" fill="#fff" stroke="currentColor" stroke-width="2.5"/><path d="M5 18h38" stroke="currentColor" stroke-width="2.5"/><rect x="5" y="9" width="38" height="9" rx="4" fill="currentColor"/><path d="M15 5v8M33 5v8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="24" y="37.5" text-anchor="middle" font-size="17" font-weight="800" fill="#2B2A26" font-family="Assistant,sans-serif">5</text></svg><span>ימים מראש</span></div></div></div></div>
-    <ol class="oprog" aria-hidden="true"><li><b>1</b>פרטי האירוע</li><li><b>2</b>המנות שבחרתם</li><li><b>3</b>שליחה</li></ol>
+    <ol class="oprog" aria-hidden="true"><li><b>1</b>פרטי האירוע</li><li><b>2</b>המנות שבחרתם</li></ol>
   </div>
   <form id="orderForm">
     <div class="ostep" role="group"><div class="olegend"><span class="onum">1</span><span class="otl">פרטי האירוע<small>למי, מתי, לאן ולכמה אנשים</small></span></div>
@@ -1276,17 +1286,14 @@ nav .drawer .wrap{padding-inline:22px 26px !important;max-width:none}
         <input type="hidden" id="addr">
       </div>
       <p class="lead-note" id="leadNote" hidden></p>
+      <details class="onote"><summary>+ הוספת הערה (שעת הגעה, קוד כניסה…)</summary><label for="msg" class="sr">הערות ובקשות</label><textarea id="msg" placeholder="שעת הגעה רצויה, קומה / קוד כניסה, בקשות מיוחדות..."></textarea></details>
     </div>
     <div class="ostep" role="group"><div class="olegend"><span class="onum">2</span><span class="otl">המנות שבחרתם<small>אפשר לשנות כמויות או להסיר</small></span></div>
       <div class="picked"><div class="pk-h" hidden>המנות שבחרתם <span id="pkCount"></span></div><div id="pkList" class="pk-list"><span class="hint">עוד לא נבחרו מנות. <a href="#menu">לתפריט</a></span></div></div>
       <a class="omore" href="#menu">+ להוספת מנות מהתפריט</a>
     </div>
-    <div class="ostep" role="group"><div class="olegend"><span class="onum">3</span><span class="otl">הערות ושליחה<small>שעת הגעה ובקשות מיוחדות</small></span></div>
-      <label for="msg" class="sr">הערות ובקשות</label><textarea id="msg" placeholder="שעת הגעה רצויה, קומה / קוד כניסה, בקשות מיוחדות..."></textarea>
-      <button class="btn" type="submit">לסיכום ההזמנה ←</button>
-      <p class="hint" id="hint">לפני השליחה תראו סיכום של כל ההזמנה. ההודעה נפתחת בוואטסאפ, ונשלחת רק כשתלחצו שם על "שליחה".</p>
-      <p class="opay">💳 מקדמה של 30% באישור ההזמנה, והיתרה ביום המשלוח. ביט, העברה בנקאית או מזומן. <a href="#m-terms">לתנאי ההזמנה</a></p>
-    </div>
+    <div class="osend"><button class="btn" type="submit">לסיכום ההזמנה ←</button>
+      <p class="opay2">מקדמה 30% · ביט, העברה בנקאית או מזומן · <a href="#m-terms">תנאי ההזמנה</a></p></div>
   </form>
   <div class="ordcall"><p class="ordcall-h">מעדיפים לדבר? התקשרו אלינו</p><div class="callus ordnum"><a href="tel:0525501790" aria-label="חיוג 052-5501790"><b>052-5501790</b></a></div></div>
 </div></section>
