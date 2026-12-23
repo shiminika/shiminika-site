@@ -93,6 +93,17 @@ html body .svpair .svbox h3{font-size:1.15rem !important;margin-bottom:6px}
 html body .svpair .svbox li{font-size:.84rem !important;line-height:1.4;padding:5px 20px 5px 0 !important}
 html body .svpair .svbox li::before{top:4px}
 html body .svpair .svbox li small{font-size:.76rem}
+</style><style id="heroSocCss">
+html body .heroSoc{display:flex !important;justify-content:center;gap:26px;margin:14px auto 6px;position:relative;z-index:3}
+html body .heroSoc a.hs{all:unset;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:#FBF6EA;font:600 .85rem/1.2 Assistant,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+html body .heroSoc a.hs::before{display:none !important}
+html body .heroSoc .sc{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+html body .heroSoc .sc.ig{background:#C13584}
+html body .heroSoc .sc.fb{background:#1877F2}
+html body .heroSoc .sc svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8}
+html body .heroSoc .sc svg .f{fill:#fff;stroke:none}
+html body .heroSoc a.hs{display:flex !important;visibility:visible !important;opacity:1 !important}
+html body .heroSoc a.hs:focus-visible .sc{outline:2px solid #FBF6EA;outline-offset:3px}
 </style></head><body>
 <title>שימיניקה · מגשי אירוח וקייטרינג חלבי</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1126,6 +1137,7 @@ nav .drawer .wrap{padding-inline:22px 26px !important;max-width:none}
   <div class="brandcol">
     <img src="img/efa21a281963.svg" alt="שימיניקה">
     <p class="tagline"><span>מגשי אירוח</span><span>קייטרינג חלבי</span><span>שולחנות בופה מעוצבים</span></p>
+    <div class="heroSoc"><a class="hs" href="https://www.instagram.com/shiminika__catering/" target="_blank" rel="noopener"><span class="sc ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" class="f"/></svg></span><span class="sl">אינסטגרם</span></a><a class="hs" href="https://www.facebook.com/share/1R317PX614/" target="_blank" rel="noopener"><span class="sc fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg></span><span class="sl">פייסבוק</span></a></div>
     <div class="seals">
       <div class="seal"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#FBF6EA" stroke="#A87A24" stroke-width="1.6"/><circle cx="60" cy="60" r="48" fill="none" stroke="#D9BD7E" stroke-width="1.2" stroke-dasharray="3 4"/><path d="M60 7l1.6 3.4 3.6.4-2.7 2.4.8 3.6-3.3-1.9-3.3 1.9.8-3.6-2.7-2.4 3.6-.4z" fill="#A87A24"/><path d="M60 103l1.6 3.4 3.6.4-2.7 2.4.8 3.6-3.3-1.9-3.3 1.9.8-3.6-2.7-2.4 3.6-.4z" fill="#A87A24"/>
 <path d="M40 58c0-14 40-14 40 0" fill="none" stroke="#8A5A2B" stroke-width="3" stroke-linecap="round"/>
@@ -2813,4 +2825,4 @@ if(it&&a&&b&&(a.indexOf(b)>=0||b.indexOf(a)>=0)){if(a.length>b.length)it.textCon
 [sz,it].forEach(function(e){if(e)lines(e)});}
 function hook(){var t=document.getElementById('dTitle');if(!t)return setTimeout(hook,300);new MutationObserver(function(){setTimeout(tidy,0);setTimeout(tidy,120);}).observe(t,{childList:true,characterData:true,subtree:true});}
 hook();document.addEventListener('click',function(){setTimeout(tidy,60);setTimeout(tidy,300);},true);
-})();</script><script id="priceFill">(function(){function f(){try{document.querySelectorAll('.open[data-key]').forEach(function(b){var p=PRICE[b.dataset.key];var el=b.querySelector('.price');if(p!=null&&el&&!el.textContent)el.textContent='₪ '+p;});}catch(e){}}[300,1500,4000,8000].forEach(function(t){setTimeout(f,t)});})();</script></body></html>
+})();</script><script id="priceFill">(function(){function f(){try{document.querySelectorAll('.open[data-key]').forEach(function(b){var p=PRICE[b.dataset.key];var el=b.querySelector('.price');if(p!=null&&el&&!el.textContent)el.textContent='₪ '+p;});}catch(e){}}[300,1500,4000,8000].forEach(function(t){setTimeout(f,t)});})();</script><script id="heroSocJs">(function(){function run(){var s=document.querySelector('.heroSoc'),t=document.querySelector('.tagline');if(!s||!t)return false;if(t.nextElementSibling!==s)t.insertAdjacentElement('afterend',s);return s.offsetHeight>0;}var n=0,iv=setInterval(function(){if(run()&&++n>8)clearInterval(iv);if(++n>80)clearInterval(iv);},250);window.addEventListener('load',run);})();</script></body></html>
