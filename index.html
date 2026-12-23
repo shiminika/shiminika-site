@@ -126,6 +126,14 @@ html body .heroSoc a.hs:focus-visible .sc{outline:2px solid #FBF6EA;outline-offs
 section#how{padding-top:26px !important}
 section#how .head{margin-top:0 !important;padding-top:0 !important}
 section#how .head h2{margin-top:0 !important}
+</style><style id="wizBCss">
+#pkDlg .pkdfoot{flex-wrap:wrap}
+#pkDlg .pkdots{flex-basis:100%;display:flex;justify-content:center;gap:8px;margin:0 0 10px}
+#pkDlg .pkdots i{width:14px;height:14px;border-radius:50%;border:2px solid #DB6F8F;box-sizing:border-box;transition:background .2s}
+#pkDlg .pkdots i.f{background:#DB6F8F}
+#pkDlg #pkAdd:not(.dim){background:#DB6F8F !important;color:#fff !important;box-shadow:0 8px 18px -8px rgba(219,111,143,.7)}
+#pkDlg .pktile[aria-pressed="true"]{border-color:#55633A !important;box-shadow:0 0 0 1px #55633A inset}
+#pkDlg .pktile[aria-pressed="true"] .pkck{background:#55633A !important;border-color:#55633A !important;color:#fff !important;font-weight:800}
 </style></head><body>
 <title>שימיניקה · מגשי אירוח וקייטרינג חלבי</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2534,7 +2542,7 @@ const pkImgC={};
 function pkImg(n){if(n in pkImgC)return pkImgC[n];let im=document.querySelector(`.open[data-key="${CSS.escape(n)}"] .pic img`);
   if(!im){const it=document.querySelector(`.it[data-name="${CSS.escape(n)}"]`);const d=it&&it.closest('.dish');im=d&&d.querySelector('.pic img');}
   return pkImgC[n]=im?(im.currentSrc||im.src):'';}
-const pkTile=(k,o,ch)=>{const on=ch.includes(o),s=pkImg(o);return `<button type="button" class="pkopt pktile" data-s="${k}" data-o="${o.replace(/"/g,'&quot;')}" aria-pressed="${on}">${s?`<img src="${s}" alt="" loading="lazy">`:'<span class="pkph" aria-hidden="true"></span>'}<span class="pkck" aria-hidden="true">${on?'✓':''}</span><b>${esc(o)}</b></button>`;};
+const pkTile=(k,o,ch)=>{const on=ch.includes(o),s=pkImg(o);return `<button type="button" class="pkopt pktile" data-s="${k}" data-o="${o.replace(/"/g,'&quot;')}" aria-pressed="${on}">${s?`<img src="${s}" alt="" loading="lazy">`:'<span class="pkph" aria-hidden="true"></span>'}<span class="pkck" aria-hidden="true">${on?(ch.length>1||(pkSections().find(x=>x.k===k)||{}).max>1?ch.indexOf(o)+1:'✓'):''}</span><b>${esc(o)}</b></button>`;};
 const pkOk=s=>{const ch=pkSel[s.k]||[];if(ch.length<s.max)return false;if(s.k==='pasta')return ch.filter(o=>/^רביולי/.test(o)).every(o=>pkPT[o]);return true;};
 pkRender=function(){const secs=pkSections(),N=secs.length;
   if(pkStep==null){pkStep=secs.findIndex(s=>!pkOk(s));if(pkStep<0)pkStep=0;}
@@ -2550,7 +2558,9 @@ pkRender=function(){const secs=pkSections(),N=secs.length;
   document.getElementById('pkBody').innerHTML=`<section class="pksec pkwiz${ok?' full':''}"><div class="pksh"><h4>בחרו ${s.max===1?'':s.max+' '}${esc(s.t)}</h4><span class="pkcnt">${ok?'✓ ':''}נבחרו ${ch.length} מתוך ${s.max}</span></div>${s.hint?`<p class="pkhint">${s.hint}</p>`:''}${body}</section>`;
   const b=document.getElementById('pkAdd'),pv=document.getElementById('pkPrev');pv.hidden=pkStep===0;
   const left=s.max-ch.length;
-  b.textContent=!ok?(left>0?(left===1?'בחרו עוד מנה אחת':`בחרו עוד ${left} מנות`):'בחרו סוג רביולי'):last?(all?'+ הוספת התפריט להזמנה':'יש קטגוריה שלא הושלמה'):`הבא: ${secs[pkStep+1].t} ←`;
+  b.textContent=!ok?(left>0?(left===1?'בחרו עוד מנה אחת':`בחרו עוד ${left} מנות`):'בחרו סוג רביולי'):last?(all?'+ הוספת התפריט להזמנה':'יש קטגוריה שלא הושלמה'):`מעולה! לשלב הבא: ${secs[pkStep+1].t} ←`;
+  let dt=document.getElementById('pkDots');if(!dt){dt=document.createElement('div');dt.id='pkDots';dt.className='pkdots';dt.setAttribute('aria-hidden','true');pkDlg.querySelector('.pkdfoot').prepend(dt);}
+  dt.innerHTML=s.max>1?Array.from({length:s.max},(_,i)=>`<i class="${i<ch.length?'f':''}"></i>`).join(''):'';dt.hidden=!(s.max>1);
   b.classList.toggle('dim',!ok);b.dataset.done=(last&&all)?'1':'';};
 (()=>{const f=pkDlg.querySelector('.pkdfoot'),add=document.getElementById('pkAdd');const pv=document.createElement('button');pv.type='button';pv.id='pkPrev';pv.className='btn ghost pkprev';pv.textContent='→ הקודם';f.insertBefore(pv,add);
   pv.addEventListener('click',()=>{pkStep--;pkRender();pkDlg.querySelector('.pkdbody').scrollTop=0;});
