@@ -1782,7 +1782,7 @@ const LOGO_BADGE="img/5d4fad8511e7.png";
 document.getElementById('navLogo').src=LOGO_LIGHT;
 document.querySelectorAll('.open').forEach(b=>{const p=PRICE[b.dataset.key];if(p!=null)b.querySelector('.price').textContent=`₪ ${p}`;});
 const drawer=document.getElementById('drawer'), menuBtn=document.getElementById('menuBtn');
-document.getElementById('dlinks').innerHTML='<a href="#top">דף הבית</a>'+[...document.querySelectorAll('.catcard')].map(a=>`<a href="${a.getAttribute('href')}">${a.querySelector('h3').textContent}</a>`).join('')+'<a href="#m-packages">תפריטים מוכנים</a><a href="#m-gallery">השולחנות שלנו</a><a href="#m-reviews">מה אומרים עלינו</a><a href="#order">הזמנה</a>';
+document.getElementById('dlinks').innerHTML='<a href="#top">דף הבית</a>'+[...document.querySelectorAll('.catcard')].map(a=>`<a href="${a.getAttribute('href')}">${a.querySelector('h3').textContent}</a>`).join('')+'<a href="#m-packages">תפריטים מוכנים</a><a href="#m-gallery">השולחנות שלנו</a><a href="#m-reviews">מה אומרים עלינו</a><a href="#order">הזמנה</a><a href="#m-policy">מדיניות הזמנות, תשלומים וביטולים</a>';
 menuBtn.addEventListener('click',()=>{drawer.hidden=!drawer.hidden;document.documentElement.classList.toggle('menu-open',!drawer.hidden);menuBtn.setAttribute('aria-expanded',String(!drawer.hidden));});
 drawer.addEventListener('click',e=>{if(e.target.closest('a')){drawer.hidden=true;document.documentElement.classList.remove('menu-open');menuBtn.setAttribute('aria-expanded','false');}});
 
