@@ -2888,4 +2888,29 @@ html body .catpage .dish > :not(.open){margin-inline:10px}
 </style>
 <script id="cardsServingsJs">(function(){function run(){document.querySelectorAll('.catpage .dishes').forEach(function(g){var p=g.previousElementSibling;while(p&&!(p.classList&&p.classList.contains('stephd'))&&!(p.classList&&p.classList.contains('phead')))p=p.previousElementSibling;if(!p||!p.classList.contains('stephd'))return;var m=p.innerText.match(/\d+\s*-\s*\d+\s*סועדים/);if(!m)return;g.querySelectorAll('.dish .price').forEach(function(pr){if(pr.textContent.trim()&&!pr.querySelector('.psv')){var s=document.createElement('span');s.className='psv';s.textContent=m[0].replace(/\s*-\s*/,'-').replace(/(\d)\s*סועדים/,'$1 סועדים');pr.appendChild(s);}});});}
 if(document.readyState!=='loading')setTimeout(run,800);else document.addEventListener('DOMContentLoaded',function(){setTimeout(run,800)});setTimeout(run,3000);})();</script>
-</body></html>
+<style id="dlgFixedCss">
+@media (max-width:899px){
+html body #dlg[open]{display:flex !important;flex-direction:column !important;height:min(720px,calc(100dvh - 28px)) !important;max-height:calc(100dvh - 28px) !important;overflow:hidden !important}
+html body #dlg #dPic{flex:0 0 auto !important;height:clamp(170px,29dvh,230px) !important;max-height:none !important;min-height:0 !important;aspect-ratio:auto !important;width:100% !important}
+html body #dlg #dPic img.photo{width:100% !important;height:100% !important;object-fit:cover !important;object-position:50% 50% !important}
+html body #dlg .mbody{flex:1 1 auto !important;min-height:0 !important;overflow-y:auto !important;display:flex !important;flex-direction:column !important;scrollbar-width:none}
+html body #dlg .mbody::-webkit-scrollbar{display:none}
+html body #dlg .mbody>*{flex-shrink:0}
+html body #dlg .dbtns{margin-top:auto !important}
+html body #dlg .mbody{padding-top:10px !important}
+html body #dlg .dcat{margin:0 !important;font-size:.85rem !important}
+html body #dlg .mbody h3{font-size:1.4rem !important;margin:0 0 4px !important}
+html body #dlg .dsize{margin:0 0 2px !important}
+html body #dlg .dprice{margin:0 0 6px !important;font-size:1.25rem !important}
+html body #dlg .flHead{margin:0 0 2px !important;font-size:.95rem !important}
+html body #dlg .flItem,html body #dlg .flChips span{padding:1px 20px 1px 0 !important;line-height:1.4 !important;font-size:.92rem !important}
+html body #dlg .flList .flItem+.flItem{margin-top:3px !important}
+html body #dlg .ing{line-height:1.6 !important}
+html body #dlg .dserve{margin:4px 0 0 !important}
+html body #dlg .dbtns{padding-top:8px !important;padding-bottom:12px !important}
+html body #dlg .wopts{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(0,1fr)) !important;gap:6px !important;margin-top:4px !important}
+html body #dlg .wopt{padding:8px 8px !important;min-height:0 !important;font-size:.9rem !important;gap:6px !important;justify-content:center !important;text-align:center !important;line-height:1.25 !important}
+html body #dlg .wopt img,html body #dlg .wopt .wimg,html body #dlg .wopt picture{display:none !important}
+html body #dlg:has(.wopts) #dIng .flList,html body #dlg:has(.wopts) #dIng .flHead,html body #dlg:has(.wopts) #dIng .flChips{display:none !important}
+}
+</style></body></html>
