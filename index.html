@@ -2999,7 +2999,7 @@ function close(){var d=document.getElementById('promoDlg');if(!d)return;d.classL
 function esc(e){if(e.key==='Escape')close();}
 function open(){if(seen()||document.getElementById('promoDlg'))return;if(document.querySelector('dialog[open]')){setTimeout(open,4000);return;}mark();
 var d=document.createElement('div');d.id='promoDlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','promoT');
-d.innerHTML='<div class="pc"><button type="button" class="x" aria-label="סגירה">×</button><span class="tag">הטבת השקה</span><div class="pt" id="promoT">שימיניקה חוגגת פתיחה</div><div class="lead">ואתם מקבלים</div><div class="big">10% הנחה</div><div class="st" aria-hidden="true">✦ ✦ ✦</div><p>הטבה מיוחדת לכבוד ההשקה</p><a class="go" href="#menu">להזמנה</a><small>על המנות בלבד, לא כולל הקמה ומשלוח<br>בתוקף עד 31.1.2027 · אין כפל מבצעים</small></div>';
+d.innerHTML='<div class="pc"><button type="button" class="x" aria-label="סגירה">×</button><span class="tag">הטבת השקה</span><div class="pt" id="promoT">שימיניקה חוגגת פתיחה</div><div class="lead">ואתם מקבלים</div><div class="big">10% הנחה</div><div class="st" aria-hidden="true">✦ ✦ ✦</div><p>הטבה מיוחדת לכבוד ההשקה</p><a class="go" href="#menu">להזמנה</a><small>בתוקף עד 31.1.2027</small></div>';
 document.body.appendChild(d);requestAnimationFrame(function(){d.classList.add('on')});
 d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.x')||e.target.closest('.go'))close();});
 document.addEventListener('keydown',esc);setTimeout(function(){var b=d.querySelector('.x');b&&b.focus({preventScroll:true})},50);confetti();}
