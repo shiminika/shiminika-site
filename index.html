@@ -2913,4 +2913,8 @@ html body #dlg .wopt{padding:8px 8px !important;min-height:0 !important;font-siz
 html body #dlg .wopt img,html body #dlg .wopt .wimg,html body #dlg .wopt picture{display:none !important}
 html body #dlg:has(.wopts) #dIng .flList,html body #dlg:has(.wopts) #dIng .flHead,html body #dlg:has(.wopts) #dIng .flChips{display:none !important}
 }
-</style></body></html>
+</style><style id="menuFirstCss">.cmT{text-align:center;margin:6px 16px 12px;font:800 1.35rem Heebo,system-ui,sans-serif;color:#55633A}#services+.grapediv{display:none}html body section#menu{padding-bottom:6px !important}html body #menu .hsWrap{margin-bottom:0 !important}</style>
+<script id="menuFirstJs">(function(){function run(){var m=document.getElementById('menu');if(!m)return;var g=m.querySelector('.catgrid'),hd=m.querySelector('.head');if(!g||!hd)return;var w=hd.parentElement;var t=m.querySelector('.cmT');if(!t){t=document.createElement('h2');t.className='cmT';t.textContent='התפריט שלנו';}
+if(w.firstElementChild!==t||t.nextElementSibling!==g){w.insertBefore(t,w.firstElementChild);w.insertBefore(g,t.nextSibling);}}
+run();document.addEventListener('DOMContentLoaded',function(){run();setTimeout(run,0);setTimeout(run,600)});window.addEventListener('load',function(){run();setTimeout(run,1500)});})();</script>
+</body></html>
