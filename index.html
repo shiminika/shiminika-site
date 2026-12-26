@@ -178,7 +178,7 @@ window.shDisc=function(s){return Math.round(s*0.1);};
 window.shPayHtml=function(s){if(!shPromo())return '<div class="pkpay"><span>סה״כ לתשלום</span><b>₪ '+shFmt(s)+'</b></div>';var d=shDisc(s);return '<div class="pkpre"><span>לפני הנחה</span><s>₪ '+shFmt(s)+'</s></div><div class="pkdisc"><span>הטבת השקה 10%</span><b>‎−₪ '+shFmt(d)+'</b></div><div class="pkpay"><span>סה״כ לתשלום</span><b>₪ '+shFmt(s-d)+'</b></div>';};
 window.shWaPay=function(s){if(!shPromo())return '\n💰 *סה״כ לתשלום:* ₪ '+shFmt(s);var d=shDisc(s);return '\n💵 *לפני הנחה:* ₪ '+shFmt(s)+'\n🎉 *הטבת השקה 10%:* ‎−₪ '+shFmt(d)+'\n💰 *סה״כ לתשלום:* ₪ '+shFmt(s-d);};
 window.shSumPay=function(s){if(!shPromo())return '<br>סה״כ לתשלום: ₪ '+shFmt(s);var d=shDisc(s);return '<br>לפני הנחה: ₪ '+shFmt(s)+'<br>הטבת השקה 10%: ‎−₪ '+shFmt(d)+'<br>סה״כ לתשלום: ₪ '+shFmt(s-d);};
-window.shNote=function(){return shPromo()?'לא כולל משלוח · הטבת ההשקה חלה גם על ההקמה והמשלוח':'לא כולל משלוח';};
+window.shNote=function(){return shPromo()?'לא כולל משלוח · הטבת ההשקה חלה גם על הקמת שולחן הבופה (לא על המשלוח)':'לא כולל משלוח';};
 </script>
 <title>שימיניקה · מגשי אירוח, קייטרינג חלבי ושולחנות בופה מעוצבים לאירועים</title>
 <meta name="claude:viewport-fit-sides" content="cover">
