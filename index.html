@@ -155,7 +155,7 @@ section#how .head h2{margin-top:0 !important}
 .svcerr{margin:0;color:#A33A2A;font-weight:700;font-size:.9rem}
 .svcpick.shake{animation:shk .3s}
 </style><style id="cartTotalCss">.pkpay{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:8px;padding:10px 12px;border-radius:12px;background:#FBF6EA;border:1.5px solid #EAD3DA;color:#55633A}.pkpay span{font-weight:700}.pkpay b{font-size:1.25rem;color:#DB6F8F}.pknote{display:block;text-align:right;font-weight:500;color:#6D6450;font-size:.8rem;margin-top:4px}</style><style id="faqCss">
-#faq{padding:30px 16px 26px;background:#FBF6EA}
+#faq{padding:30px 16px 26px;background:#FBF6EA;scroll-margin-top:70px}
 #faq .fwrap{max-width:760px;margin:0 auto}
 #faq .fk{font:600 .8rem Heebo,system-ui,sans-serif;letter-spacing:.25em;color:#C99A3E;text-align:center}
 #faq h2{margin:4px 0 4px;text-align:center;font:800 1.6rem Heebo,system-ui,sans-serif;color:#55633A}
@@ -1580,7 +1580,7 @@ nav .drawer .wrap{padding-inline:22px 26px !important;max-width:none}
     <div class="sumblock"><h4>פרטי האירוע</h4><div class="sumevent" id="sumEvent"></div></div>
     <div class="sumblock"><h4>המגשים שבחרתם</h4><div id="sumItems"></div><p class="sumtotal" id="sumTotal"></p></div>
     <div class="sumblock" id="sumNotes" hidden><h4>הערות</h4><p id="sumNotesTxt"></p></div>
-    <p class="sumpay">💳 מקדמה של 30% באישור ההזמנה, והיתרה ביום המשלוח. בשליחת ההזמנה אתם מאשרים את <a href="#m-terms" data-sumclose>תנאי ההזמנה</a>.</p>
+    <p class="sumpay">💳 מקדמה של 30% בסגירת ההזמנה, והיתרה עד יום האירוע. בשליחת ההזמנה אתם מאשרים את <a href="#m-terms" data-sumclose>תנאי ההזמנה</a>.</p>
     <div class="sumbtns"><button type="button" class="btn" id="sumSend">✓ הכול נכון, שליחה בוואטסאפ</button><button type="button" class="btn ghost" id="sumBack">חזרה לעריכה</button></div>
     <p class="sumcall">אין וואטסאפ או מעדיפים לדבר? <a href="tel:0525501790">התקשרו אלינו</a></p>
   </div>
@@ -1609,7 +1609,7 @@ nav .drawer .wrap{padding-inline:22px 26px !important;max-width:none}
     <a class="fbl" href="https://www.facebook.com/share/1R317PX614/" target="_blank" rel="noopener">פייסבוק · <b class="fbname">שימיניקה</b></a>
     <a href="mailto:Gili246531@gmail.com">מייל · <b>Gili246531@gmail.com</b></a>
   </div>
-  <div class="fcol"><h4>זמני הזמנה</h4><p>עד 20 איש: יש לשריין 3 ימים מראש</p><p>מעל 20 איש: יש לשריין 5 ימים מראש</p><p>משלוח עד בית הלקוח, בתיאום מראש</p></div>
+  <div class="fcol"><h4>זמני הזמנה</h4><p>עד 20 איש: יש לשריין 3 ימים מראש</p><p>מעל 20 איש: יש לשריין 5 ימים מראש</p><p>משלוח עד מקום האירוע, בתיאום מראש</p></div>
 </div><div class="fbottom">© שימיניקה · קייטרינג חלבי · <a href="#m-terms">תנאי הזמנה ופרטיות</a> · <a href="#m-policy">מדיניות הזמנות, תשלומים וביטולים</a></div></footer>
 <div class="fabs"><button type="button" class="fab a11yfab" id="a11yBtn" data-label="נגישות" aria-label="תפריט נגישות" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8" class="f"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5l-3.5 6M12 15l3.5 6"/></svg></button><a class="fab callfab" href="tel:0525501790" aria-label="התקשרו אלינו"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4-2 1.4a11 11 0 0 0 7 7l1.4-2 4 1.6-.5 2.4a2 2 0 0 1-2 1.6A16.5 16.5 0 0 1 3.5 5.5a2 2 0 0 1 1.6-2Z"/></svg></a><a class="fab wa lab" data-label="כתבו לנו" href="https://wa.me/972525501790" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19.1Z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-1.8-1-1 .9a5 5 0 0 1-3-3l.9-1-1-1.8Z" class="f"/></svg><span class="ft">כתבו לנו</span></a></div>
 <a id="bar" class="bar" href="#order" hidden><span id="barTxt"></span><b>להזמנה ←</b></a>
@@ -2023,7 +2023,7 @@ const LOGO_BADGE="img/5d4fad8511e7.png";
 document.getElementById('navLogo').src=LOGO_LIGHT;
 document.querySelectorAll('.open').forEach(b=>{const p=PRICE[b.dataset.key];if(p!=null)b.querySelector('.price').textContent=`₪ ${p}`;});
 const drawer=document.getElementById('drawer'), menuBtn=document.getElementById('menuBtn');
-document.getElementById('dlinks').innerHTML='<a href="#top">דף הבית</a><a href="#m-trays">מגשי אירוח</a><a href="#m-buffet">שולחן בופה מעוצב</a>'+[...document.querySelectorAll('.catcard')].map(a=>`<a href="${a.getAttribute('href')}">${a.querySelector('h3').textContent}</a>`).join('')+'<a href="#m-packages">תפריטים מוכנים</a><a href="#m-gallery">השולחנות שלנו</a><a href="#m-reviews">מה אומרים עלינו</a><a href="#order">הזמנה</a><a href="#m-policy">מדיניות הזמנות, תשלומים וביטולים</a>';
+document.getElementById('dlinks').innerHTML='<a href="#top">דף הבית</a><a href="#m-trays">מגשי אירוח</a><a href="#m-buffet">שולחן בופה מעוצב</a>'+[...document.querySelectorAll('.catcard')].map(a=>`<a href="${a.getAttribute('href')}">${a.querySelector('h3').textContent}</a>`).join('')+'<a href="#m-packages">תפריטים מוכנים</a><a href="#m-gallery">השולחנות שלנו</a><a href="#m-reviews">מה אומרים עלינו</a><a href="#order">הזמנה</a><a href="#faq">שאלות נפוצות</a><a href="#m-policy">מדיניות הזמנות, תשלומים וביטולים</a>';
 menuBtn.addEventListener('click',()=>{drawer.hidden=!drawer.hidden;document.documentElement.classList.toggle('menu-open',!drawer.hidden);menuBtn.setAttribute('aria-expanded',String(!drawer.hidden));});
 drawer.addEventListener('click',e=>{if(e.target.closest('a')){drawer.hidden=true;document.documentElement.classList.remove('menu-open');menuBtn.setAttribute('aria-expanded','false');}});
 
