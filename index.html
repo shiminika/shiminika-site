@@ -2888,7 +2888,8 @@ html body .catpage .dish > :not(.open){margin-inline:10px}
 </style>
 <script id="cardsServingsJs">(function(){function run(){document.querySelectorAll('.catpage .dishes').forEach(function(g){var p=g.previousElementSibling;while(p&&!(p.classList&&p.classList.contains('stephd'))&&!(p.classList&&p.classList.contains('phead')))p=p.previousElementSibling;if(!p||!p.classList.contains('stephd'))return;var m=p.innerText.match(/\d+\s*-\s*\d+\s*סועדים/);if(!m)return;g.querySelectorAll('.dish .price').forEach(function(pr){if(pr.textContent.trim()&&!pr.querySelector('.psv')){var s=document.createElement('span');s.className='psv';s.textContent=m[0].replace(/\s*-\s*/,'-').replace(/(\d)\s*סועדים/,'$1 סועדים');pr.appendChild(s);}});});}
 if(document.readyState!=='loading')setTimeout(run,800);else document.addEventListener('DOMContentLoaded',function(){setTimeout(run,800)});setTimeout(run,3000);})();</script>
-<style id="dlgFixedCss">
+<style id="dlgFixedCss">html body #dlg #dPrice,html body #dlg #dPrice *{color:#DB6F8F !important}
+
 @media (max-width:899px){
 html body #dlg[open]{display:flex !important;flex-direction:column !important;height:fit-content !important;margin:auto !important;width:min(calc(100vw - 32px),420px) !important;max-height:calc(100dvh - 28px) !important;overflow:hidden !important}
 html body #dlg #dPic{flex:0 0 auto !important;height:auto !important;aspect-ratio:16/10 !important;max-height:none !important;min-height:0 !important;width:100% !important}
@@ -2924,6 +2925,7 @@ html body #dlg .mbody h3{font-size:1.25rem !important;line-height:1.2 !important
 html body #dlg .mbody{padding:10px 18px 0 !important;display:block !important}html body #dlg .mbody>.dcat,html body #dlg .mbody>h3{display:block}
 html body #dlg #dSize{display:inline-block !important;margin:0 0 0 10px !important;vertical-align:middle}
 html body #dlg #dPrice{display:inline-block !important;margin:0 !important;vertical-align:middle;font-size:1.2rem !important}
+html body #dlg #dPrice,html body #dlg #dPrice *{color:#DB6F8F !important}
 html body #dlg #dIng{margin-top:6px !important}
 html body #dlg #dAdd{min-height:46px !important}
 html body #dlg .dbtns{padding-top:6px !important;padding-bottom:10px !important;margin-top:8px !important}
