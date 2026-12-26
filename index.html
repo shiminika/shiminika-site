@@ -2890,13 +2890,13 @@ html body .catpage .dish > :not(.open){margin-inline:10px}
 if(document.readyState!=='loading')setTimeout(run,800);else document.addEventListener('DOMContentLoaded',function(){setTimeout(run,800)});setTimeout(run,3000);})();</script>
 <style id="dlgFixedCss">
 @media (max-width:899px){
-html body #dlg[open]{display:flex !important;flex-direction:column !important;height:min(720px,calc(100dvh - 28px)) !important;max-height:calc(100dvh - 28px) !important;overflow:hidden !important}
-html body #dlg #dPic{flex:0 0 auto !important;height:clamp(170px,29dvh,230px) !important;max-height:none !important;min-height:0 !important;aspect-ratio:auto !important;width:100% !important}
+html body #dlg[open]{display:flex !important;flex-direction:column !important;height:fit-content !important;margin:auto !important;width:min(calc(100vw - 32px),420px) !important;max-height:calc(100dvh - 28px) !important;overflow:hidden !important}
+html body #dlg #dPic{flex:0 0 auto !important;height:auto !important;aspect-ratio:4/3 !important;max-height:none !important;min-height:0 !important;width:100% !important}
 html body #dlg #dPic img.photo{width:100% !important;height:100% !important;object-fit:cover !important;object-position:50% 50% !important}
-html body #dlg .mbody{flex:1 1 auto !important;min-height:0 !important;overflow-y:auto !important;display:flex !important;flex-direction:column !important;scrollbar-width:none}
+html body #dlg .mbody{flex:0 1 auto !important;min-height:0 !important;overflow-y:auto !important;display:flex !important;flex-direction:column !important;scrollbar-width:none}
 html body #dlg .mbody::-webkit-scrollbar{display:none}
 html body #dlg .mbody>*{flex-shrink:0}
-html body #dlg .dbtns{margin-top:auto !important}
+html body #dlg .dbtns{margin-top:10px !important}
 html body #dlg .mbody{padding-top:10px !important}
 html body #dlg .dcat{margin:0 !important;font-size:.85rem !important}
 html body #dlg .mbody h3{font-size:1.4rem !important;margin:0 0 4px !important}
@@ -2912,9 +2912,28 @@ html body #dlg .wopts{display:grid !important;grid-template-columns:repeat(auto-
 html body #dlg .wopt{padding:8px 8px !important;min-height:0 !important;font-size:.9rem !important;gap:6px !important;justify-content:center !important;text-align:center !important;line-height:1.25 !important}
 html body #dlg .wopt img,html body #dlg .wopt .wimg,html body #dlg .wopt picture{display:none !important}
 html body #dlg:has(.wopts) #dIng .flList,html body #dlg:has(.wopts) #dIng .flHead,html body #dlg:has(.wopts) #dIng .flChips{display:none !important}
+html body #dlg #dPic{background:#EFE8DA;overflow:hidden}
+html body #dlg #dPic::before{content:"";position:absolute;inset:-24px;background:var(--pbg) center/cover no-repeat;filter:blur(18px) saturate(1.05);opacity:.85;z-index:0}
+html body #dlg #dPic img.photo{position:relative !important;z-index:1}
+html body #dlg #dPic img.photo.tall{object-fit:contain !important}
+html body #dlg #dPic .galbtn,html body #dlg #dPic .galdots,html body #dlg #dPic .galcap,html body #dlg .close{z-index:3 !important}
+}
+@media (max-width:899px){
+html body #dlg .mbody h3{font-size:1.25rem !important;line-height:1.2 !important}
+html body #dlg .mbody{padding:10px 18px 0 !important;display:block !important}html body #dlg .mbody>.dcat,html body #dlg .mbody>h3{display:block}
+html body #dlg #dSize{display:inline-block !important;margin:0 0 0 10px !important;vertical-align:middle}
+html body #dlg #dPrice{display:inline-block !important;margin:0 !important;vertical-align:middle;font-size:1.2rem !important}
+html body #dlg #dIng{margin-top:6px !important}
+html body #dlg #dAdd{min-height:46px !important}
+html body #dlg .dbtns{padding-top:6px !important;padding-bottom:10px !important;margin-top:8px !important}
 }
 </style><style id="menuFirstCss">.cmT{text-align:center;margin:6px 16px 12px;font:800 1.35rem Heebo,system-ui,sans-serif;color:#55633A}#services+.grapediv{display:none}html body section#menu{padding-bottom:6px !important}html body #menu .hsWrap{margin-bottom:0 !important}</style>
 <script id="menuFirstJs">(function(){function run(){var m=document.getElementById('menu');if(!m)return;var g=m.querySelector('.catgrid'),hd=m.querySelector('.head');if(!g||!hd)return;var w=hd.parentElement;var t=m.querySelector('.cmT');if(!t){t=document.createElement('h2');t.className='cmT';t.textContent='התפריט שלנו';}
 if(w.firstElementChild!==t||t.nextElementSibling!==g){w.insertBefore(t,w.firstElementChild);w.insertBefore(g,t.nextSibling);}}
 run();document.addEventListener('DOMContentLoaded',function(){run();setTimeout(run,0);setTimeout(run,600)});window.addEventListener('load',function(){run();setTimeout(run,1500)});})();</script>
+<script id="dlgTallJs">(function(){function fit(){var p=document.getElementById('dPic');if(!p)return;var im=p.querySelector('img.photo');if(!im)return;function upd(){if(!im.naturalWidth)return;im.classList.toggle('tall',im.naturalWidth/im.naturalHeight<1.05);p.style.setProperty('--pbg','url("'+im.getAttribute('src')+'")');}
+if(im.complete)upd();im.addEventListener('load',upd);new MutationObserver(upd).observe(im,{attributes:true,attributeFilter:['src']});}
+if(document.readyState!=='loading')fit();else document.addEventListener('DOMContentLoaded',fit);})();</script>
+<script id="dlgFitJs">(function(){var d=document.getElementById('dlg');if(!d)return;function fit(){if(!d.open||innerWidth>899)return;var p=document.getElementById('dPic'),mb=d.querySelector('.mbody');if(!p||!mb)return;p.style.removeProperty('height');p.style.removeProperty('aspect-ratio');requestAnimationFrame(function(){var over=mb.scrollHeight-mb.clientHeight;if(over>1){var h=Math.max(170,p.getBoundingClientRect().height-over);p.style.setProperty('aspect-ratio','auto','important');p.style.setProperty('height',h+'px','important');}});}
+new MutationObserver(function(){setTimeout(fit,30)}).observe(d,{attributes:true,attributeFilter:['open']});var t=document.getElementById('dTitle');if(t)new MutationObserver(function(){setTimeout(fit,30)}).observe(t,{childList:true,characterData:true,subtree:true});addEventListener('resize',fit);})();</script>
 </body></html>
